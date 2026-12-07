@@ -65,3 +65,12 @@ def compact_number(value: int | float) -> str:
         if abs_num >= threshold:
             return f"{num / threshold:.1f}{suffix}"
     return str(int(num)) if num.is_integer() else str(num)
+
+def compact_number(value: int | float) -> str:
+    """Format large numbers compactly, e.g. 1250 -> '1.2K'."""
+    num = float(value)
+    abs_num = abs(num)
+    for suffix, threshold in (("B", 1_000_000_000), ("M", 1_000_000), ("K", 1_000)):
+        if abs_num >= threshold:
+            return f"{num / threshold:.1f}{suffix}"
+    return str(int(num)) if num.is_integer() else str(num)
